@@ -5,7 +5,9 @@ function CardDisplay() {
     const [devilFruits, setDevilFruits] = useState([]);
 
     useEffect(() => {
-        fetch('https://api.api-onepiece.com/v2/fruits/en')
+        fetch('https://api.api-onepiece.com/v2/fruits/en', {
+            mode: "cors",
+          })
         .then(response => response.json())
         .then(json => {
             
@@ -19,9 +21,10 @@ function CardDisplay() {
             setDevilFruits(devilFruitsInfo);
         })
         .catch(error => console.error(error));
-    })
 
-    
+    }, []);
+
+    console.log(devilFruits);
 
     //STORE EACH NAME/IMAGE PAIR OBJECT IN AN ARRAY
     //REACT TO USER INTERACTION
