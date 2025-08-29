@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import './CardDisplay.css'
 
 function CardDisplay() {
     //CALL EXTERNAL API
@@ -18,16 +19,26 @@ function CardDisplay() {
                 devilFruitsInfo.push(json[idValue]);
             });
             
+            //STORE EACH OBJECT IN AN ARRAY
             setDevilFruits(devilFruitsInfo);
         })
         .catch(error => console.error(error));
 
     }, []);
 
-    console.log(devilFruits);
-
-    //STORE EACH NAME/IMAGE PAIR OBJECT IN AN ARRAY
     //REACT TO USER INTERACTION
+
+    return (
+        
+        <div className='test'>
+            {devilFruits.map((devilFruit) => (
+                <div key={devilFruit.id}>
+                    <img src={`${devilFruit.filename}`} alt={`Image of the ${devilFruit.name}`} />
+                </div>
+            ))}
+        </div>
+        
+    )
 }
 
 export default CardDisplay;
