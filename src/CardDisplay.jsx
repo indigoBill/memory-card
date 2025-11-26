@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react'
 import './CardDisplay.css'
 
-function CardDisplay() {
+function CardDisplay({gameOver, changeScore}) {
     const [dragonBallCharacters, setDragonBallCharacters] = useState([]);
     const [clickedCards, setClickedCards] = useState([]);
+    const copyOfClickedCards = [...clickedCards];
 
     //CALL EXTERNAL API
     useEffect(() => {
-        fetch('https://dragonball-api.com/api/characters?limit=12', {
+        fetch('https://digi-api.com/api/v1/digimon?pageSize=12', {
             mode : 'cors',
             method : 'GET',
             headers: {'Content-Type':'application/json'}
@@ -18,18 +19,15 @@ function CardDisplay() {
             let index = 0;
 
             while(index <= 11){
-                selectCharacterInfo.push(json.items[index]);
+                selectCharacterInfo.push(json.content[index]);
                 index++;
             }
-            
             setDragonBallCharacters(selectCharacterInfo);
         })
         .catch(error => console.error(error));
     },[]);
 
     function storeClickedCard(cardId) {
-        const copyOfClickedCards = [...clickedCards];
-
         copyOfClickedCards.push(cardId);
         setClickedCards(copyOfClickedCards);
     }
@@ -50,19 +48,33 @@ function CardDisplay() {
         setDragonBallCharacters(copyOfDragonBallCharacters);
     }
 
+    function checkClickedCards(cardId) {
+        if(copyOfClickedCards.indexOf(cardId) != copyOfClickedCards.lastIndexOf(cardId)) {
+            console.log('YOU LOSE! BOOOO!!! TOMATO! TOMATO!!');
+            gameOver();
+
+        }else{
+            changeScore(true);
+        }
+    }
+
     //REACT TO USER INTERACTION
     return (
+
         <div className='card-display'>
             {dragonBallCharacters.map((character) => (
                 <div className='card' key={character.id} onClick={() => {
-                    storeClickedCard(character.id);
                     shuffleCards();
+                    storeClickedCard(character.id);
+                    checkClickedCards(character.id);
                 }}>                    
                     <img src={character.image} alt={`Image of ${character.name}`} />
                     <p>{character.name}</p>
                 </div>
             ))}
         </div>
+        
+        
     )
 }
 export default CardDisplay;
