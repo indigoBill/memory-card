@@ -10,12 +10,17 @@ function App() {
   return (
     <>
       <Scoreboard score={score} bestScore={bestScore} />
-      <CardDisplay gameOver={() => setBestScore(score)} changeScore={() => {
+      <CardDisplay gameOver={() => {
+        if(bestScore < score) {setBestScore(score);}
+        setScore(0);
 
+      }} 
+      changeScore={() => {
         let newScore = score;
         newScore++;
         setScore(newScore);
-      } }/>
+      }}
+      />
     </>
   )
 }
