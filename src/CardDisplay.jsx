@@ -51,10 +51,11 @@ function CardDisplay({gameOver, changeScore}) {
     function checkClickedCards(cardId) {
         if(copyOfClickedCards.indexOf(cardId) != copyOfClickedCards.lastIndexOf(cardId)) {
             console.log('YOU LOSE! BOOOO!!! TOMATO! TOMATO!!');
+            setClickedCards([]);
             gameOver();
 
         }else{
-            changeScore(true);
+            changeScore();
         }
     }
 
