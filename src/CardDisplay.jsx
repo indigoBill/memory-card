@@ -6,7 +6,6 @@ function CardDisplay({gameOver, changeScore}) {
     const [clickedCards, setClickedCards] = useState([]);
     const copyOfClickedCards = [...clickedCards];
 
-    //CALL EXTERNAL API
     useEffect(() => {
         fetch('https://digi-api.com/api/v1/digimon?pageSize=12', {
             mode : 'cors',
@@ -52,14 +51,20 @@ function CardDisplay({gameOver, changeScore}) {
         if(copyOfClickedCards.indexOf(cardId) != copyOfClickedCards.lastIndexOf(cardId)) {
             console.log('YOU LOSE! BOOOO!!! TOMATO! TOMATO!!');
             setClickedCards([]);
-            gameOver();
+            gameOver(false);
 
         }else{
             changeScore();
+
+            if(copyOfClickedCards.length == dragonBallCharacters.length) {
+                console.log('AYY YOU WIN, TWINNNN!! KEEP IT UP FRIEND!!!');
+                setClickedCards([]);
+                gameOver(true);
+            }
+
         }
     }
 
-    //REACT TO USER INTERACTION
     return (
 
         <div className='card-display'>
