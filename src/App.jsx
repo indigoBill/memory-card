@@ -10,16 +10,8 @@ function App() {
   const [gameOverBannerState, setGameOverBannerState] = useState(false);
   const [gameOutcome, setGameOutcome] = useState(false);
 
-  function updateBothScores() {
-    if(bestScore < score) {
-      setBestScore(score);
-    }
-    
-    setScore(0);
-  }
-
   function gameOver(wonGame) {
-    updateBothScores();
+    setScore(0);
 
     setGameOutcome(wonGame);
     setGameOverBannerState(true);
@@ -30,6 +22,10 @@ function App() {
 
     newScore++;
     setScore(newScore);
+
+    if(bestScore > score) return;
+
+    setBestScore(newScore);
   }
 
   return (
