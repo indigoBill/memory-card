@@ -49,7 +49,6 @@ function CardDisplay({gameOver, changeScore}) {
 
     function checkClickedCards(cardId) {
         if(copyOfClickedCards.indexOf(cardId) != copyOfClickedCards.lastIndexOf(cardId)) {
-            console.log('YOU LOSE! BOOOO!!! TOMATO! TOMATO!!');
             setClickedCards([]);
             gameOver(false);
 
@@ -57,7 +56,6 @@ function CardDisplay({gameOver, changeScore}) {
             changeScore();
 
             if(copyOfClickedCards.length == dragonBallCharacters.length) {
-                console.log('AYY YOU WIN, TWINNNN!! KEEP IT UP FRIEND!!!');
                 setClickedCards([]);
                 gameOver(true);
             }
