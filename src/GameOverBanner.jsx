@@ -1,12 +1,17 @@
 function GameOverBanner({display, outcome}) {
+    let outcomeText;
+
+    if(outcome) {
+        outcomeText = 'AYY YOU WIN, TWINNNN!! KEEP IT UP FRIEND!!!';
+    }else {
+        outcomeText = 'YOU LOSE! BOOOO!!! TOMATO! TOMATO!!';
+    }
+
     if(display) {
-        if(outcome){
-            return (
-                <div>AYY YOU WIN, TWINNNN!! KEEP IT UP FRIEND!!!</div>
-            )
-        }
         return (
-            <div>YOU LOSE! BOOOO!!! TOMATO! TOMATO!!</div>
+            <>
+                <div>{outcomeText}</div>
+            </>
         )
     }else{
         return;
