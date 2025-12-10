@@ -20,6 +20,8 @@ function App() {
   function updateScore() {
     let newScore = score;
 
+    if(score == 0) setGameOverBannerState(false);
+
     newScore++;
     setScore(newScore);
 
