@@ -1,5 +1,14 @@
 .card-display {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1400px;
+    width: 100%;
+}
+
+.card {
+    max-width: 200px;
+    padding: 0 10px;
 }
 
 img {
