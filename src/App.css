@@ -35,3 +35,27 @@
 .read-the-docs {
   color: #888;
 }
+
+.game-header {
+  font-size: 50px;
+  font-weight: 700;
+}
+
+.scoreboard {
+  text-align: left;
+  font-size: 20px;
+  max-width: 1500px;
+  width: 100%;
+  padding-left: 25px;
+}
+
+.gameOver-banner {
+  height: 40px;
+  font-size: 30px;
+}
+
+.scoreboard,
+.gameOver-banner {
+  font-weight: 500;
+  padding-bottom: 10px;
+}

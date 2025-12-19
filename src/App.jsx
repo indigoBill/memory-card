@@ -32,9 +32,10 @@ function App() {
 
   return (
     <>
+      <div className='game-header'>MEMORY CARD</div>
       <Scoreboard score={score} bestScore={bestScore} />
-      <CardDisplay gameOver={(wonGame) => gameOver(wonGame)} changeScore={() => updateScore()} />
       <GameOverBanner display={gameOverBannerState} outcome={gameOutcome}/>
+      <CardDisplay gameOver={(wonGame) => gameOver(wonGame)} changeScore={() => updateScore()} />
     </>
   )
 }
